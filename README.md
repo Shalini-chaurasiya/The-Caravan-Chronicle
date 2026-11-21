@@ -1,3 +1,6 @@
+https://gitdiagram.com/shalini-chaurasiya/the-caravan-chronicle
+
+
 # 🏛️ Caravan Chronicle — Municipal Grievance Management System
 
 A full-stack **Municipal Grievance Management System** that allows citizens to submit and track complaints while providing administrators with a centralized dashboard to manage complaints, staff, departments, and grievance-related activities.
