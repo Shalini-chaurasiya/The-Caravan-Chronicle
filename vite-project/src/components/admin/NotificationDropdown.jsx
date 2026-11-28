@@ -40,6 +40,8 @@ const notificationColors = {
   new_complaint: "bg-red-500",
   status_update: "bg-green-600",
   sla_exceeded: "bg-amber-500",
+  sla_warning: "bg-amber-400",
+  sla_escalation: "bg-red-600",
 };
 
 const NotificationDropdown = ({ enablePopup = false }) => {
