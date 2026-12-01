@@ -21,7 +21,17 @@ const Profile = () => {
   // ==========================================
 
   const API_URL =
-    import.meta.env.VITE_API_URL;
+    import.meta.env.VITE_API_URL || "http://localhost:3000";
+
+  const readJsonResponse = async (response) => {
+    const contentType = response.headers.get("content-type") || "";
+    if (!contentType.includes("application/json")) {
+      throw new Error(
+        "The profile API is unavailable or returning an invalid response."
+      );
+    }
+    return response.json();
+  };
 
 
   // ==========================================
@@ -161,7 +171,7 @@ const Profile = () => {
 
 
         const data =
-          await response.json();
+          await readJsonResponse(response);
 
 
         if (!response.ok) {
@@ -436,7 +446,7 @@ const Profile = () => {
 
 
       const result =
-        await response.json();
+        await readJsonResponse(response);
 
 
       if (!response.ok) {
@@ -579,10 +589,7 @@ const Profile = () => {
 
         }
       )
-        .then(
-          (response) =>
-            response.json()
-        )
+        .then(readJsonResponse)
         .then(
           (data) => {
 

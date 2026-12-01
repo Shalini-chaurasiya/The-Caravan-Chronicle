@@ -9,6 +9,7 @@ import Complaint from "../models/Complaint.js";
 import Notification from "../models/Notification.js";
 import SLASettings from "../models/SLASettings.js";
 import { createComplaintStatusNotification } from "../utils/createComplaintNotification.js";
+import { syncSlaNotifications } from "../utils/slaMonitor.js";
 
 const getComplaintTypePriority = (complaint) => {
   const type = String(
@@ -425,6 +426,7 @@ const getStaffDashboard = async (req, res) => {
 // GET /api/staff/notifications
 const getStaffNotifications = async (req, res) => {
   try {
+    await syncSlaNotifications();
     const filter = {
       staff: req.staff.staffId,
       isRead: false,

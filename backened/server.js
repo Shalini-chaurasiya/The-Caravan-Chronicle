@@ -25,6 +25,7 @@ import notificationRoutes from "./routes/notificationRoutes.js";
 import citizenNotificationRoutes from "./routes/citizenNotificationRoutes.js";
 
 import { seedAdmin } from "./utils/seedAdmin.js";
+import { syncSlaNotifications } from "./utils/slaMonitor.js";
 
 // ==========================================
 // DIRECTORY PATH
@@ -222,6 +223,13 @@ const startServer = async () => {
     await seedAdmin();
 
     console.log("Admin initialization completed");
+
+    await syncSlaNotifications();
+    setInterval(() => {
+      syncSlaNotifications().catch((error) => {
+        console.error("SLA monitor error:", error);
+      });
+    }, 60 * 1000);
 
     app.listen(PORT, () => {
       console.log("==========================================");

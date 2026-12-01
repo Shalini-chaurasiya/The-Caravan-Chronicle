@@ -3,6 +3,7 @@ import Complaint from "../models/Complaint.js";
 import Notification from "../models/Notification.js";
 import SLASettings from "../models/SLASettings.js";
 import getDepartmentFromComplaintType from "../utils/getDepartmentFromComplaintType.js";
+import { syncSlaNotifications } from "../utils/slaMonitor.js";
 
 const getCitizenComplaintIds = async (req) => {
   const userId = req.user?.id || req.user?._id || req.user?.userId;
@@ -14,53 +15,7 @@ const getCitizenComplaintIds = async (req) => {
 };
 
 const syncOverdueNotifications = async () => {
-  const [complaints, settings] = await Promise.all([
-    Complaint.find({ status: { $in: ["Pending", "In Progress"] } }).select(
-      "_id complaintType createdAt"
-    ),
-    SLASettings.find({
-      status: "Active",
-      systemNotifications: true,
-    }).select("department defaultSLAHours"),
-  ]);
-
-  const settingsByDepartment = new Map(
-    settings.map((setting) => [setting.department, setting])
-  );
-  const now = Date.now();
-
-  const operations = complaints.flatMap((complaint) => {
-    const department = getDepartmentFromComplaintType(complaint.complaintType);
-    const setting = settingsByDepartment.get(department);
-    const slaDurationMs = setting?.defaultSLAHours * 60 * 60 * 1000;
-
-    if (!setting || now - complaint.createdAt.getTime() < slaDurationMs) {
-      return [];
-    }
-
-    const reference = `CMP-${String(complaint._id).slice(-6).toUpperCase()}`;
-
-    return [
-      {
-        updateOne: {
-          filter: { eventKey: `complaint:${complaint._id}:sla-exceeded` },
-          update: {
-            $setOnInsert: {
-              type: "sla_exceeded",
-              complaint: complaint._id,
-              title: "Complaint exceeded SLA",
-              detail: `${reference} · ${complaint.complaintType}`,
-            },
-          },
-          upsert: true,
-        },
-      },
-    ];
-  });
-
-  if (operations.length > 0) {
-    await Notification.bulkWrite(operations, { ordered: false });
-  }
+  await syncSlaNotifications();
 };
 
 export const getCitizenNotifications = async (req, res) => {

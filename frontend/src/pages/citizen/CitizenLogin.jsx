@@ -286,6 +286,7 @@ const CitizenLogin = () => {
     icon: Icon,
     minLength,
     rightElement,
+    autoComplete,
   }) => (
     <div>
       <label
@@ -310,6 +311,7 @@ const CitizenLogin = () => {
           placeholder={placeholder}
           required
           minLength={minLength}
+          autoComplete={autoComplete}
           className={`w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 ${
             rightElement ? "pr-12" : "pr-4"
           } text-sm outline-none transition focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-500/10`}
@@ -352,6 +354,7 @@ const CitizenLogin = () => {
           onChange: handleLoginChange,
           placeholder: "Enter your email",
           icon: Mail,
+          autoComplete: "email",
         })}
 
         {renderInput({
@@ -364,6 +367,7 @@ const CitizenLogin = () => {
           placeholder: "Enter your password",
           icon: Lock,
           minLength: 6,
+          autoComplete: "current-password",
           rightElement: (
             <button
               type="button"
@@ -459,6 +463,7 @@ const CitizenLogin = () => {
           placeholder: "Enter new password",
           icon: Lock,
           minLength: 6,
+          autoComplete: "new-password",
           rightElement: (
             <button
               type="button"
@@ -481,6 +486,7 @@ const CitizenLogin = () => {
           placeholder: "Confirm new password",
           icon: Lock,
           minLength: 6,
+          autoComplete: "new-password",
           rightElement: (
             <button
               type="button"

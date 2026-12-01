@@ -1,11 +1,14 @@
 https://gitdiagram.com/shalini-chaurasiya/the-caravan-chronicle
 
-
 # 🏛️ Caravan Chronicle — Municipal Grievance Management System
 
-A full-stack **Municipal Grievance Management System** that allows citizens to submit and track complaints while providing administrators with a centralized dashboard to manage complaints, staff, departments, and grievance-related activities.
+A full-stack **Municipal Grievance Management System** that allows citizens to
+submit and track complaints while providing administrators with a centralized
+dashboard to manage complaints, staff, departments, and grievance-related
+activities.
 
-The project is designed to make municipal complaint management more organized, transparent, and efficient.
+The project is designed to make municipal complaint management more organized,
+transparent, and efficient.
 
 ---
 
@@ -241,7 +244,8 @@ MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
 ```
 
-Add any other environment variables required by your existing backend configuration.
+Add any other environment variables required by your existing backend
+configuration.
 
 Start the backend:
 
@@ -331,14 +335,14 @@ http://localhost:5174
 
 ### Admin Notifications
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/admin/notifications` | Get the latest 10 notifications and unread count |
-| `PATCH` | `/api/admin/notifications/read` | Mark all notifications as read |
+| Method  | Endpoint                        | Description                                      |
+| ------- | ------------------------------- | ------------------------------------------------ |
+| `GET`   | `/api/admin/notifications`      | Get the latest 10 notifications and unread count |
+| `PATCH` | `/api/admin/notifications/read` | Mark all notifications as read                   |
 
-Both endpoints require an admin token. Complaint submissions, status changes, and
-complaints that exceed an active department SLA with system notifications enabled
-create admin notifications.
+Both endpoints require an admin token. Complaint submissions, status changes,
+and complaints that exceed an active department SLA with system notifications
+enabled create admin notifications.
 
 ### Staff
 
@@ -350,14 +354,14 @@ create admin notifications.
 
 ## 👨‍💼 Staff API
 
-| Method | Endpoint | Description |
-|---|---|---|
-| `GET` | `/api/staff` | Get all staff |
-| `GET` | `/api/staff/:id` | Get staff details |
-| `POST` | `/api/staff` | Add staff |
-| `PUT` | `/api/staff/:id` | Edit staff |
-| `PATCH` | `/api/staff/:id/status` | Activate/deactivate staff |
-| `DELETE` | `/api/staff/:id` | Delete staff |
+| Method   | Endpoint                | Description               |
+| -------- | ----------------------- | ------------------------- |
+| `GET`    | `/api/staff`            | Get all staff             |
+| `GET`    | `/api/staff/:id`        | Get staff details         |
+| `POST`   | `/api/staff`            | Add staff                 |
+| `PUT`    | `/api/staff/:id`        | Edit staff                |
+| `PATCH`  | `/api/staff/:id/status` | Activate/deactivate staff |
+| `DELETE` | `/api/staff/:id`        | Delete staff              |
 
 Staff management routes are protected using admin authentication.
 
@@ -426,42 +430,42 @@ uploads/
 ## 🔄 Application Flow
 
 ```text
-                    ┌──────────────────┐
-                    │     Citizen      │
-                    └────────┬─────────┘
-                             │
-                             ▼
-                    Submit Complaint
-                             │
-                             ▼
-                    ┌──────────────────┐
-                    │     Backend      │
-                    │  Node + Express  │
-                    └────────┬─────────┘
-                             │
-                             ▼
-                    ┌──────────────────┐
-                    │     MongoDB      │
-                    └────────┬─────────┘
-                             │
-                             ▼
-                    ┌──────────────────┐
-                    │  Admin Dashboard │
-                    └────────┬─────────┘
-                             │
-              ┌──────────────┼──────────────┐
-              ▼              ▼              ▼
-          Complaints       Staff        Departments
-              │              │
-              └──────────────┼──────────────┘
-                             ▼
-                    Complaint Assignment
-                             │
-                             ▼
-                       Status Update
-                             │
-                             ▼
-                       Resolution
+          ┌──────────────────┐
+          │     Citizen      │
+          └────────┬─────────┘
+                   │
+                   ▼
+          Submit Complaint
+                   │
+                   ▼
+          ┌──────────────────┐
+          │     Backend      │
+          │  Node + Express  │
+          └────────┬─────────┘
+                   │
+                   ▼
+          ┌──────────────────┐
+          │     MongoDB      │
+          └────────┬─────────┘
+                   │
+                   ▼
+          ┌──────────────────┐
+          │  Admin Dashboard │
+          └────────┬─────────┘
+                   │
+    ┌──────────────┼──────────────┐
+    ▼              ▼              ▼
+Complaints       Staff        Departments
+    │              │
+    └──────────────┼──────────────┘
+                   ▼
+          Complaint Assignment
+                   │
+                   ▼
+             Status Update
+                   │
+                   ▼
+             Resolution
 ```
 
 ---
@@ -549,12 +553,9 @@ Possible future enhancements include:
 
 ## 👩‍💻 Author
 
-**Shalini Chaurasiya** |
-**Vaishnavi Gupta** |
-**Astha Singh** |
-**Usha Kumari** 
+**Shalini Chaurasiya** | **Vaishnavi Gupta** | **Astha Singh** | **Usha Kumari**
 
-B.Tech — Electronics & Communication Engineering  
+B.Tech — Electronics & Communication Engineering\
 MNNIT Allahabad / Prayagraj
 
 ---
@@ -562,3 +563,4 @@ MNNIT Allahabad / Prayagraj
 ## ⭐ Project
 
 If you find this project useful, consider giving the repository a ⭐ on GitHub.
+So this is the end of the project

@@ -10,7 +10,14 @@ const notificationSchema = new mongoose.Schema(
     type: {
       type: String,
       required: true,
-      enum: ["new_complaint", "status_update", "sla_exceeded", "task_assigned"],
+      enum: [
+        "new_complaint",
+        "status_update",
+        "sla_exceeded",
+        "sla_warning",
+        "sla_escalation",
+        "task_assigned",
+      ],
     },
     complaint: {
       type: mongoose.Schema.Types.ObjectId,
