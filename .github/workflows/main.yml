@@ -1,4 +1,3 @@
-
 name: PR Validation
 
 on:
@@ -46,9 +45,9 @@ jobs:
           node-version: 20
 
       - name: Install backend dependencies
-        working-directory: backend
+        working-directory: backened
         run: npm install
 
       - name: Run backend tests
-        working-directory: backend
+        working-directory: backened
         run: npm test --if-present
