@@ -521,3 +521,4 @@ MNNIT Allahabad / Prayagraj
 
 If you find this project useful, consider giving the repository a ⭐ on GitHub.
 So this is the end of the project so next So this is the last of the project
+Added new changes
