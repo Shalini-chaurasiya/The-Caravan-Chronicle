@@ -45,7 +45,8 @@ const Navbar = () => {
   // API URL
   // =====================================================
 
-  const API_URL = import.meta.env.VITE_API_URL;
+  const API_URL =
+    import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 
   // =====================================================
@@ -76,13 +77,29 @@ const Navbar = () => {
         );
 
 
+        const contentType = response.headers.get("content-type") || "";
+
         if (!response.ok) {
-
-          console.log("Could not fetch profile");
-
+          if (contentType.includes("application/json")) {
+            const data = await response.json();
+            console.warn(
+              "Navbar profile warning:",
+              data.message || "Could not fetch profile"
+            );
+          } else {
+            console.warn(
+              "Navbar profile warning: backend returned a non-JSON response"
+            );
+          }
           return;
         }
 
+        if (!contentType.includes("application/json")) {
+          console.warn(
+            "Navbar profile warning: backend returned a non-JSON response"
+          );
+          return;
+        }
 
         const data = await response.json();
 

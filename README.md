@@ -1,12 +1,14 @@
 https://gitdiagram.com/shalini-chaurasiya/the-caravan-chronicle
 
+# 🏛️ Caravan Chronicle — Municipal Grievance Management System
 
-# 🏙️ Caravan Chronicle
-### Smart Municipal Complaint Management & Grievance Redressal System
+A full-stack **Municipal Grievance Management System** that allows citizens to
+submit and track complaints while providing administrators with a centralized
+dashboard to manage complaints, staff, departments, and grievance-related
+activities.
 
-**Caravan Chronicle** is a web-based municipal grievance management platform designed to simplify the process of reporting, tracking, assigning, and resolving civic issues. It connects citizens with municipal authorities through a centralized digital platform, ensuring transparency, accountability, and timely resolution of public complaints.
-
-The platform provides dedicated interfaces for **Citizens, Municipal Staff, and Administrators**, along with an SLA monitoring and escalation mechanism to ensure that complaints are addressed within predefined deadlines.
+The project is designed to make municipal complaint management more organized,
+transparent, and efficient.
 
 ---
 
@@ -106,7 +108,8 @@ The Service Level Agreement (SLA) mechanism defines the maximum time allowed to 
 - Identify overdue complaints.
 - Track SLA compliance.
 
-**Escalation Mechanism:**
+Add any other environment variables required by your existing backend
+configuration.
 
 When a complaint is not resolved within its predefined SLA, it can be escalated to a higher authority.
 
@@ -260,9 +263,14 @@ These figures represent sample dashboard data.
 - Postman
 - MongoDB Atlas
 
----
+| Method  | Endpoint                        | Description                                      |
+| ------- | ------------------------------- | ------------------------------------------------ |
+| `GET`   | `/api/admin/notifications`      | Get the latest 10 notifications and unread count |
+| `PATCH` | `/api/admin/notifications/read` | Mark all notifications as read                   |
 
-## 📂 Project Structure
+Both endpoints require an admin token. Complaint submissions, status changes,
+and complaints that exceed an active department SLA with system notifications
+enabled create admin notifications.
 
 The project is organized into separate frontend and backend applications.
 
@@ -298,7 +306,20 @@ The-Caravan-Chronicle/
 └── README.md
 ```
 
-*Note: The structure above represents the logical organization of the application. Adjust individual folders to match the current repository.*
+---
+
+## 👨‍💼 Staff API
+
+| Method   | Endpoint                | Description               |
+| -------- | ----------------------- | ------------------------- |
+| `GET`    | `/api/staff`            | Get all staff             |
+| `GET`    | `/api/staff/:id`        | Get staff details         |
+| `POST`   | `/api/staff`            | Add staff                 |
+| `PUT`    | `/api/staff/:id`        | Edit staff                |
+| `PATCH`  | `/api/staff/:id/status` | Activate/deactivate staff |
+| `DELETE` | `/api/staff/:id`        | Delete staff              |
+
+Staff management routes are protected using admin authentication.
 
 ---
 
@@ -366,8 +387,43 @@ CLOUDINARY_CLOUD_NAME=your_cloudinary_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_api_secret
 
-EMAIL_USER=your_email_address
-EMAIL_PASS=your_email_app_password
+```text
+          ┌──────────────────┐
+          │     Citizen      │
+          └────────┬─────────┘
+                   │
+                   ▼
+          Submit Complaint
+                   │
+                   ▼
+          ┌──────────────────┐
+          │     Backend      │
+          │  Node + Express  │
+          └────────┬─────────┘
+                   │
+                   ▼
+          ┌──────────────────┐
+          │     MongoDB      │
+          └────────┬─────────┘
+                   │
+                   ▼
+          ┌──────────────────┐
+          │  Admin Dashboard │
+          └────────┬─────────┘
+                   │
+    ┌──────────────┼──────────────┐
+    ▼              ▼              ▼
+Complaints       Staff        Departments
+    │              │
+    └──────────────┼──────────────┘
+                   ▼
+          Complaint Assignment
+                   │
+                   ▼
+             Status Update
+                   │
+                   ▼
+             Resolution
 ```
 
 **Important:**
@@ -422,13 +478,14 @@ By combining centralized complaint management, role-based access, location-based
 
 **Shalini Chaurasiya | Astha Singh | Vaishnavi Gupta | Usha Kumari**
 
-B.Tech – Electronics and Communication Engineering  
-Motilal Nehru National Institute of Technology (MNNIT), Allahabad
+**Shalini Chaurasiya** | **Vaishnavi Gupta** | **Astha Singh** | **Usha Kumari**
 
-GitHub: [Shalini-chaurasiya](https://github.com/Shalini-chaurasiya)
+B.Tech — Electronics & Communication Engineering\
+MNNIT Allahabad / Prayagraj
 
 ---
 
 ⭐ If you find this project interesting, consider giving the repository a star!
 
-**Caravan Chronicle – Every Complaint Matters. Every Resolution Counts.**
+If you find this project useful, consider giving the repository a ⭐ on GitHub.
+So this is the end of the project

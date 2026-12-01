@@ -14,6 +14,9 @@ import { useNavigate } from "react-router-dom";
 const NewComplaint = () => {
 
   const navigate = useNavigate();
+  const API_BASE_URL = (
+    import.meta.env.VITE_API_URL || "http://localhost:3000"
+  ).replace(/\/+$/, "");
 
   // =====================================================
   // FORM STATE
@@ -617,7 +620,7 @@ const NewComplaint = () => {
       const response =
         await fetch(
 
-          `${import.meta.env.VITE_API_URL}/api/complaints`,
+          `${API_BASE_URL}/api/complaints`,
 
           {
 
@@ -645,8 +648,10 @@ const NewComplaint = () => {
       // RESPONSE
       // =====================================================
 
-      const result =
-        await response.json();
+      const contentType = response.headers.get("content-type") || "";
+      const result = contentType.includes("application/json")
+        ? await response.json()
+        : { message: "Backend returned an invalid response." };
 
 
       console.log(

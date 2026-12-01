@@ -124,6 +124,17 @@ export const createSLASettings =
         });
       }
 
+      if (
+        warningBeforeHours !== undefined &&
+        Number(warningBeforeHours) > Number(defaultSLAHours)
+      ) {
+        return res.status(400).json({
+            success: false,
+            message:
+              "Warning time cannot be longer than the default SLA",
+        });
+      }
+
       // ----------------------------------------------
       // CHECK DUPLICATE
       // ----------------------------------------------
@@ -260,6 +271,17 @@ export const updateSLASettings =
           success: false,
           message:
             "Default SLA hours must be greater than 0",
+        });
+      }
+
+      if (
+        warningBeforeHours !== undefined &&
+        Number(warningBeforeHours) > Number(defaultSLAHours)
+      ) {
+        return res.status(400).json({
+            success: false,
+            message:
+              "Warning time cannot be longer than the default SLA",
         });
       }
 
